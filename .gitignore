@@ -1,0 +1,7 @@
+
+*.bin
+*.lst
+*.elf
+*.o
+makefile
+*.mk
