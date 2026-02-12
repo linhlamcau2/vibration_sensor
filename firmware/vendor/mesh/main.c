@@ -30,7 +30,10 @@
 #include "proj_lib/ble/blt_config.h"
 #include "proj_lib/ble/ll/ll.h"
 #include "proj_lib/sig_mesh/app_mesh.h"
+#include "log_sys/log_sys.h"
+#include "user_utils/task.h"
 
+extern void sensor_init();
 extern void user_init();
 extern void main_loop ();
 void blc_pm_select_none();
@@ -223,12 +226,14 @@ _attribute_ram_code_ int main (void)    //must run in ramcode
 		user_init();
 	}
 
+	sensor_init();
     irq_enable();
 
 	while (1) {
 #if (MODULE_WATCHDOG_ENABLE)
 		wd_clear(); //clear watch dog
 #endif
+		TASK_RUN();
 		main_loop ();
 	}
 }

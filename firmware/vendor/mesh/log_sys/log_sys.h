@@ -178,14 +178,14 @@ void log_output(const char *level, const char *fmt, ...);
 #define USE_HARD_UART     2
 
 /** @brief Configure which UART mode to use for logging output */
-#define LOG_MODE_CONFIG 	USE_HARD_UART
+#define LOG_MODE_CONFIG 	USE_SOFT_UART
 
 // ============================================================================
 // GPIO Pin Definitions
 // ============================================================================
 
 /** @brief Software UART transmit pin for logging */
-#define SUART_TX_PIN_LOG			GPIO_PB1 
+#define SUART_TX_PIN_LOG			GPIO_PD7 
 /** @brief Software UART receive pin for logging */
 #define SUART_RX_PIN_LOG			GPIO_PC3
 
