@@ -57,7 +57,7 @@ void i2c_gpio_set(I2C_GPIO_GroupTypeDef i2c_pin_group)
 	}
 	else if(i2c_pin_group == I2C_GPIO_GROUP_C2C3){
 		sda = GPIO_PC2;
-		scl = GPIO_PC3;
+		scl = GPIO_PC1;
 	}
 	else{ //ERR
 		sda = 0;
